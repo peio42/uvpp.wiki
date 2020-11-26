@@ -46,7 +46,7 @@ Stop the event loop, causing `uv::Loop#run()` to end as soon as possible. This w
 
 Get backend file descriptor.
 
-This can be used in conjunction with `uv::Loop#run(uv::Loop::RunMode::NoWait)` to poll in one thread and run the event loop’s callbacks in another see test/test-embed.c for an example.
+This can be used in conjunction with `uv::Loop#run(uv::Loop::RunMode::NoWait)` to poll in one thread and run the event loop’s callbacks in another.
 ***
     int backend_timeout
 
