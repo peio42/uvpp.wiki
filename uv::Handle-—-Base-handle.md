@@ -1,11 +1,10 @@
-# uv::Handle — Base handle
 `uv::Handle` is the base type for all uvpp handle types.
 
 Any Handle classes can be cast to `uv::Handle` (through `uv::Handle#as_handle()`). To recover child object, you can use `uv::Handle#cast()` method (that will also check for cast-compatibility). All API methods defined here are inherited and work with any handle type.
 
 uvpp/libuv handles are not movable. Pointers to handle structures passed to functions must remain valid for the duration of the requested operation. Take care when using stack allocated handles.
 
-## Data types
+# Data types
     struct Handle
 
 The base uvpp handle type. The handles actually inherit from `uv::THandle<T, S>`, with T being the underlying libuv structure and S the real final handle type. But if you need to manipulate a generic handle, you should always use `uv::Handle`, which you can then use to cast back to its real type if needed.
@@ -32,7 +31,7 @@ Example:
 
 Type definition for callback passed to `Handle#close()`.
 
-## Methods
+# Methods
     Handle *as_handle()
 
 Returns `uv::Handle` object from any handle child.
