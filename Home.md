@@ -9,3 +9,8 @@ uvpp is licensed under the MIT license.
 uvpp is still under early development, even if it's already usable. You can download it through [GitHub repository](https://github/peio42/uvpp).
 
 No need to build, uvpp is a header-only C++ library. But you need libuv accessible.
+
+# uvpp Wiki Documentation
+This wiki is based and adapted from libuv documentation. It's goal is to give details about uvpp syntax and how to integrate it into your projects.
+
+Anyway, you should refer to the original libuv documentation if you need implementation details, and links should be given when needed.
