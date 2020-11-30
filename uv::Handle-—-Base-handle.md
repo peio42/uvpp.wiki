@@ -51,6 +51,7 @@ Returns true if the handle is closing or closed, false otherwise.
 > Note This function should only be used between the initialization of the handle and the arrival of the close callback.
 ***
     void close(CloseCb cb = nullptr)
+
     template <CloseCb cb>
     void close()
 
@@ -60,3 +61,43 @@ Handles that wrap file descriptors are closed immediately but _cb_ will still be
 
 In-progress requests, like `uv::Stream#connect` or `uv::Stream#write`, are cancelled and have their callbacks called asynchronously with status=UV_ECANCELED.
 Warning if you use recommended template-form close, the callback won't be called but a ECANCELED would be raised.
+***
+    void ref()
+
+Reference the given handle. References are idempotent, that is, if a handle is already referenced calling this function again will have no effect.
+***
+    void unref()
+
+Un-reference the given handle. References are idempotent, that is, if a handle is not referenced calling this function again will have no effect.
+***
+    bool has_ref()
+
+Returns true if the handle referenced, false otherwise.
+***
+    void send_buffer_size(int *value)
+
+Gets or sets the size of the send buffer that the operating system uses for the socket.
+
+If *value == 0, then it will set *value to the current send buffer size. If *value > 0 then it will use *value to set the new send buffer size.
+
+This function works for TCP, pipe and UDP handles on Unix and for TCP and UDP handles on Windows.
+***
+     void recv_buffer_size(int *value)
+
+Gets or sets the size of the receive buffer that the operating system uses for the socket.
+
+If *value == 0, then it will set *value to the current receive buffer size. If *value > 0 then it will use *value to set the new receive buffer size.
+
+This function works for TCP, pipe and UDP handles on Unix and for TCP and UDP handles on Windows.
+***
+    Loop *getLoop()
+
+Returns handle's loop.
+***
+    template<class V>
+    void set(V *data)
+
+    template<class V>
+    V *get()
+
+Gets or sets private data, for your own use.
