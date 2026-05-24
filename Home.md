@@ -2,6 +2,8 @@ Welcome to the uvpp wiki! _yes really :)_
 
 uvpp is a Modern C++ wrapper for [libuv](https://github.com/libuv/libuv). If you don't know it, go discover it.. Cross-platform Reactor Event Library.
 
+*This wiki is obsolete. Current documentation lives in docs/.*
+
 # Licensing
 uvpp is licensed under the MIT license.
 
